@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+   <style>
+        body{
+          background-color: black;
+        }
+       h3{
+        background-color: palevioletred;
+       }
+
+        tr{
+          background-color: palevioletred;
+        }
+   </style>
+<body>
+
+<div>
+  <h3>Registration</h3>
+
+  <input type="text" id="fname" placeholder="First Name"><br><br>
+  <input type="text" id="lname" placeholder="Last Name"><br><br>
+  <input type="text" id="mname" placeholder="Middle Name"><br><br>
+  <input type="number" id="age" placeholder="Age"><br><br>
+  <input type="email" id="email" placeholder="Email"><br><br>
+  <button id="submitBtn">Submit</button>
+
+  <h3>Saved Information</h3>
+  <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Middle Name</th>
+        <th>Last Name</th>
+        <th>Age</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+
+<script>
+  let personDataStack = [];
+
+  document.getElementById("submitBtn").addEventListener("click", saveData);
+
+  function saveData() {
+    const entry = {
+      first: document.getElementById('fname').value.trim(),
+      middle: document.getElementById('mname').value.trim(),
+      last: document.getElementById('lname').value.trim(),
+      age: document.getElementById('age').value.trim(),
+      email: document.getElementById('email').value.trim()
+    };
+
+    if (!entry.first || !entry.last || !entry.age || !entry.email) {
+      Swal.fire({
+        title: 'Oops!',
+        text: 'Please fill up all required fields!',
+        icon: 'error'
+      });
+      return;
+    }
+
+    if (isNaN(entry.age) || entry.age < 1 || entry.age > 120) {
+      Swal.fire({
+        title: 'Oops!',
+        text: 'Please enter valid age (1-120)!',
+        icon: 'error'
+      });
+      return;
+    }
+
+    Swal.fire({
+      title: 'Success!',
+      text: 'Data Saved!',
+      icon: 'success'
+    });
+
+    personDataStack.push(entry);
+    renderTable();
+    clearForm();
+  }
+
+  function renderTable() {
+    const tableBody = document.getElementById('tableBody');
+    tableBody.innerHTML = "";
+
+    for (let i = personDataStack.length - 1; i >= 0; i--) {
+      const p = personDataStack[i];
+
+      tableBody.innerHTML += `
+        <tr>
+          <td>${p.first}</td>
+          <td>${p.middle}</td>
+          <td>${p.last}</td>
+          <td>${p.age}</td>
+          <td>${p.email}</td>
+        </tr>
+      `;
+    }
+  }
+
+  function clearForm() {
+    document.getElementById('fname').value = "";
+    document.getElementById('mname').value = "";
+    document.getElementById('lname').value = "";
+    document.getElementById('age').value = "";
+    document.getElementById('email').value = "";
+  }
+</script>
+
+</body>
+</html>

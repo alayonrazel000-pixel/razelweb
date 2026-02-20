@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+<body>
+        <div id="login">
+            <div class="loginbox">
+                <div class="box">
+                <h3>LOGIN</h3>
+             <input type="email" id="email" placeholder="Email" required>
+              <input type="password" id="password" placeholder="Password" required>
+            <button id="submit">Submit</button>
+            </div>
+           </div>
+        </div>
+    </body>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const submitButton = document.getElementById ('submit');
+            const emailInput = document.getElementById ('email');
+            const passwordInput = document.getElementById ('password');
+
+            submitButton.addEventListener ('click', function() {
+                const emailValue = emailInput.value;
+                const passwordValue = passwordInput.value;
+
+                if (!emailValue && !passwordValue) {
+                    Swal.fire("Email and Password Required!");
+        
+                } else {
+                   Swal.fire("Login Successful!");
+                }
+                });
+
+            });
+        
+    </script>
+</body>
+</html>
